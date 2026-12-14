@@ -27,7 +27,7 @@ jobs:
         id: validate
 
       - name: Comment validation results
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         # Always run but only if a PR
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         with:
