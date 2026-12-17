@@ -7,7 +7,6 @@ on:
       - develop
     paths:
       - .github/workflows/ci.yml
-      - .github/scripts/**
       - "src/**"
       - "tests/**"
       - .php-cs-fixer.dist.php
@@ -36,6 +35,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Add the shared scripts
+        uses: Team-MaRo/.github/actions/scripts@master
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
@@ -61,22 +63,22 @@ jobs:
       - name: Validate composer.json
         id: validate
         continue-on-error: true
-        run: bash .github/scripts/summarize-step.sh "composer validate" composer validate --strict
+        run: summarize-step.sh "composer validate" composer validate --strict
 
       - name: PHP_CodeSniffer (PHP compatibility)
         id: phpcs
         continue-on-error: true
-        run: bash .github/scripts/summarize-step.sh "PHP_CodeSniffer" ./vendor/bin/phpcs
+        run: summarize-step.sh "PHP_CodeSniffer" ./vendor/bin/phpcs
 
       - name: PHP-CS-Fixer (code style)
         id: cs-fixer
         continue-on-error: true
-        run: bash .github/scripts/summarize-step.sh "PHP-CS-Fixer" ./vendor/bin/php-cs-fixer fix --diff --dry-run -v
+        run: summarize-step.sh "PHP-CS-Fixer" ./vendor/bin/php-cs-fixer fix --diff --dry-run -v
 
       - name: PHPStan (static analysis)
         id: phpstan
         continue-on-error: true
-        run: bash .github/scripts/summarize-step.sh "PHPStan" ./vendor/bin/phpstan analyse --no-progress
+        run: summarize-step.sh "PHPStan" ./vendor/bin/phpstan analyse --no-progress
 
       - name: Fail if any check failed
         if: always()
@@ -107,6 +109,9 @@ jobs:
           # needs the parent commit. The default depth-1 shallow checkout grafts HEAD to
           # look parent-less; depth 2 (HEAD + parent) is the minimum that exposes it.
           fetch-depth: 2
+
+      - name: Add the shared scripts
+        uses: Team-MaRo/.github/actions/scripts@master
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -159,7 +164,7 @@ jobs:
           else
             flags="--no-coverage"
           fi
-          bash .github/scripts/summarize-step.sh "PHPUnit" ./vendor/bin/phpunit $flags
+          summarize-step.sh "PHPUnit" ./vendor/bin/phpunit $flags
 
       # Coverage uploads are best-effort side effects (not pass/fail criteria),
       # so they stay out of the gate and never break a build on a flaky upload.
