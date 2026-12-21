@@ -23,6 +23,11 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels its outdated run; every push to a branch runs on its own.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   # Code style (PHP-CS-Fixer), static analysis (PHPStan) and PHP-version
   # compatibility (PHP_CodeSniffer / PHPCompatibility) run once on a modern PHP.
