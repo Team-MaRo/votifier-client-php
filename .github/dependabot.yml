@@ -1,8 +1,4 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
-
+# https://docs.github.com/code-security/reference/supply-chain-security/dependabot-options-reference
 # Note: unique combination of 'package-ecosystem', 'directory', and 'target-branch'
 
 version: 2
@@ -12,6 +8,9 @@ updates:
     target-branch: develop
     labels:
       - "dependabot :robot:"
+    commit-message:
+      prefix: ci
+      include: scope
     schedule:
       interval: weekly
       day: monday
@@ -27,21 +26,29 @@ updates:
     target-branch: develop
     labels:
       - "dependabot :robot:"
+    commit-message:
+      prefix: fix
+      prefix-development: build
+      include: scope
     schedule:
       interval: weekly
       day: monday
       time: '09:30'
       timezone: Europe/Zurich
     groups:
-      composer:
-        patterns:
-          - "*"
+      composer-non-breaking:
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: docker
     directory: /
     target-branch: develop
     labels:
       - "dependabot :robot:"
+    commit-message:
+      prefix: build
+      include: scope
     schedule:
       interval: weekly
       day: monday

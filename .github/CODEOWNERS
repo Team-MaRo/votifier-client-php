@@ -1,15 +1,10 @@
-# https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/about-code-owners
-# Last matching pattern wins. Only ONE listed owner needs to approve, not all.
+# https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+# The last matching pattern wins, and one of its owners has to approve.
 
-# Default owner for everything.
 * @D3strukt0r
 
-# Files Dependabot manages — @Team-MaRo/CI (incl. the bot user) can also review,
-# so the bot's auto-approval satisfies the code-owner requirement on these paths.
-# composer
-/composer.json @D3strukt0r @Team-MaRo/CI
-/composer.lock @D3strukt0r @Team-MaRo/CI
-# github-actions
-/.github/workflows/ @D3strukt0r @Team-MaRo/CI
-# devcontainers
-/.devcontainer/ @D3strukt0r @Team-MaRo/CI
+# What Dependabot updates: the bot in @Team-MaRo/CI approves those pull requests, and its approval has to count.
+# Only the bot owns them, so an update merged automatically asks no person; one that waits asks the `*` owner.
+/.github/workflows/ @Team-MaRo/CI
+/composer.json @Team-MaRo/CI
+/Dockerfile @Team-MaRo/CI
